@@ -1,0 +1,10 @@
+              precision    recall  f1-score   support
+
+        Rest     0.0000    0.0000    0.0000        15
+        Open     0.0000    0.0000    0.0000        15
+   LightFist     0.2308    0.6000    0.3333        15
+  StrongFist     0.7143    1.0000    0.8333        15
+
+    accuracy                         0.4000        60
+   macro avg     0.2363    0.4000    0.2917        60
+weighted avg     0.2363    0.4000    0.2917        60

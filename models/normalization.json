@@ -1,0 +1,6 @@
+{
+  "feature": "adc_ch1",
+  "mean": 11.387422561645508,
+  "std": 49.76602554321289,
+  "samples_per_repetition": 600
+}

@@ -1,0 +1,3 @@
+#include "buttons.h"
+#include "../pins.h"
+namespace NeuroBridge { bool Buttons::begin(){uint8_t p[]={Pins::kButtonUp,Pins::kButtonDown,Pins::kButtonSelect};for(uint8_t i=0;i<3;i++){states_[i]={p[i],false,false,0};pinMode(p[i],INPUT_PULLUP);}return true;} bool Buttons::poll(ButtonEvent&e){for(uint8_t i=0;i<3;i++){bool now=!digitalRead(states_[i].pin);if(now&&!states_[i].down){states_[i].down=true;states_[i].heldSent=false;states_[i].at=millis();e={(Button)i,true,false};return true;}if(now&&states_[i].down&&!states_[i].heldSent&&millis()-states_[i].at>=3000){states_[i].heldSent=true;e={(Button)i,true,true};return true;}if(!now&&states_[i].down){states_[i].down=false;e={(Button)i,false,states_[i].heldSent};return true;}}return false;} }

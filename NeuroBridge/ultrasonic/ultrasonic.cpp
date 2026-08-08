@@ -1,0 +1,3 @@
+#include "ultrasonic.h"
+#include "../pins.h"
+namespace NeuroBridge { bool Ultrasonic::begin(){pinMode(Pins::kUltrasonicTrig,OUTPUT);pinMode(Pins::kUltrasonicFrontEcho,INPUT);pinMode(Pins::kUltrasonicLeftEcho,INPUT);pinMode(Pins::kUltrasonicRightEcho,INPUT);return true;} bool Ultrasonic::update(SensorSnapshot&s){auto read=[&](uint8_t e){digitalWrite(Pins::kUltrasonicTrig,LOW);delayMicroseconds(2);digitalWrite(Pins::kUltrasonicTrig,HIGH);delayMicroseconds(10);digitalWrite(Pins::kUltrasonicTrig,LOW);uint32_t us=pulseIn(e,HIGH,25000);return us?us*0.01715f:400.0f;};s.frontCm=read(Pins::kUltrasonicFrontEcho);s.leftCm=read(Pins::kUltrasonicLeftEcho);s.rightCm=read(Pins::kUltrasonicRightEcho);s.ultrasonicOk=true;return true;} }

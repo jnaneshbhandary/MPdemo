@@ -1,0 +1,2 @@
+#include "menu.h"
+namespace NeuroBridge { void Menu::begin(Display&d,RuntimeState&){d.setScreen(this);} void Menu::input(const ButtonEvent&e,RuntimeState&s){if(!e.pressed)return;if(e.button==Button::Up)selected_=(selected_+kCount-1)%kCount;if(e.button==Button::Down)selected_=(selected_+1)%kCount;if(e.button==Button::Select){s.mode=(UiMode)(selected_+1);s.aiActive=s.mode==UiMode::StartControl;}} void Menu::render(Display&d,const RuntimeState&){d.line(0,"NEUROBRIDGE");for(uint8_t i=0;i<kCount;i++)d.line(i+1,String(i==selected_?"> ":"  ")+items_[i]);} }

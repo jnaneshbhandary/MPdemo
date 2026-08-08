@@ -1,0 +1,3 @@
+#include "motor.h"
+#include "../pins.h"
+namespace NeuroBridge { bool MotorDriver::begin(){pinMode(Pins::kMotorLeftPwm,OUTPUT);pinMode(Pins::kMotorLeftDir,OUTPUT);pinMode(Pins::kMotorRightPwm,OUTPUT);pinMode(Pins::kMotorRightDir,OUTPUT);stop();healthy_=true;return true;} void MotorDriver::apply(const MotorCommand&c){if(!healthy_||!c.enabled){stop();return;} auto drive=[](uint8_t p,uint8_t d,int16_t v){digitalWrite(d,v<0);analogWrite(p,constrain(abs(v),0,255));};drive(Pins::kMotorLeftPwm,Pins::kMotorLeftDir,c.left);drive(Pins::kMotorRightPwm,Pins::kMotorRightDir,c.right);} void MotorDriver::stop(){analogWrite(Pins::kMotorLeftPwm,0);analogWrite(Pins::kMotorRightPwm,0);} }
